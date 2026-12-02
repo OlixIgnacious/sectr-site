@@ -2,9 +2,9 @@ name: Deploy Sectr Site to Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,8 @@ jobs:
       - name: Verify build artifacts
         run: |
           test -f dist/index.html
+          test -f dist/blog/index.html
+          test -f dist/blog/why-your-mac-says-storage-is-full/index.html
           test -f dist/privacy/index.html
           test -f dist/support/index.html
           test -f dist/terms/index.html

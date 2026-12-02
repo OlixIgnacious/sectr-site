@@ -42,6 +42,8 @@ No. Sectr performs no outbound telemetry or cloud uploads. Scan snapshots are st
 
 ## Official Links
 - Home: https://sectr.one/
+- Blog: https://sectr.one/blog/
+- Guide — Startup Disk Full & Finder Accuracy: https://sectr.one/blog/why-your-mac-says-storage-is-full/
 - Support & FAQ: https://sectr.one/support/
 - Privacy Policy: https://sectr.one/privacy/
 - Release Notes: https://sectr.one/changelog/

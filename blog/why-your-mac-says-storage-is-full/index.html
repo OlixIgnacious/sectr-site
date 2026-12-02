@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Why Your Mac Says "Startup Disk Full" (And Why Cleaners Disagree With Finder) | Sectr</title>
+  <meta name="description" content="Learn why macOS storage tools often show wrong folder sizes on APFS, how iCloud Drive placeholders trigger unwanted downloads, and where safe reclaimable Mac clutter actually lives.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="%SITE_URL%/blog/why-your-mac-says-storage-is-full/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="%SITE_URL%/llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Sectr">
+  <meta property="og:title" content="Why Your Mac Says &ldquo;Startup Disk Full&rdquo; — And Why Cleaners Disagree With Finder">
+  <meta property="og:description" content="How APFS clones, iCloud placeholders, and Time Machine snapshots trick disk utilities—and how to reclaim Mac storage safely.">
+  <meta property="og:url" content="%SITE_URL%/blog/why-your-mac-says-storage-is-full/">
+  <meta property="og:image" content="%SITE_URL%/assets/og-card.png">
+  <meta property="og:image:secure_url" content="%SITE_URL%/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sectr — See what's filling up your Mac">
+  <meta property="article:published_time" content="%LASTMOD%">
+  <meta property="article:modified_time" content="%LASTMOD%">
+  <meta property="article:author" content="Ashwini Sharma">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Your Mac Says &ldquo;Startup Disk Full&rdquo; | Sectr">
+  <meta name="twitter:description" content="How APFS clones, iCloud placeholders, and Time Machine snapshots affect Mac storage—and how to clean safely.">
+  <meta name="twitter:image" content="%SITE_URL%/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Sectr — See what's filling up your Mac">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../assets/sectr-logo.png">
+  <link rel="apple-touch-icon" href="../../assets/sectr-logo.png">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/#post",
+        "url": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/",
+        "headline": "Why Your Mac Says \"Startup Disk Full\" — And Why Cleaner Apps Disagree With Finder",
+        "description": "How APFS clones, iCloud Drive placeholders, Trash staging, and Time Machine snapshots work on macOS—and how to free disk space safely.",
+        "datePublished": "%LASTMOD%",
+        "dateModified": "%LASTMOD%",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "name": "Ashwini Sharma"
+        },
+        "publisher": { "@id": "%SITE_URL%/#organization" },
+        "image": [
+          "%SITE_URL%/assets/og-card.png",
+          "%SITE_URL%/assets/screenshots/storage-sunburst.png",
+          "%SITE_URL%/assets/screenshots/growth-diff.png"
+        ],
+        "mainEntityOfPage": { "@id": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/#webpage" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/#webpage",
+        "url": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/",
+        "name": "Why Your Mac Says Startup Disk Full | Sectr Blog",
+        "isPartOf": { "@id": "%SITE_URL%/#website" },
+        "inLanguage": "en-US",
+        "dateModified": "%LASTMOD%"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Sectr", "item": "%SITE_URL%/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "%SITE_URL%/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Why Your Mac Says Storage Full", "item": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../../">
+        <img src="../../assets/sectr-logo.png" alt="" width="30" height="30" fetchpriority="high">
+        <span>Sectr</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../">Overview</a></li>
+          <li><a href="../../#features">Views</a></li>
+          <li><a href="../" aria-current="page">Blog</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+          <li><a href="../../changelog/">What's New</a></li>
+          <li><a class="nav-cta" href="../../#download">Get Sectr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="subpage-hero-inner">
+        <nav class="crumb-nav" aria-label="Breadcrumb">
+          <a href="../../">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Startup Disk Full Guide</span>
+        </nav>
+        <h1>Why Your Mac Says &ldquo;Startup Disk Full&rdquo; — And Why Cleaners Disagree With Finder</h1>
+        <p class="subpage-lead">
+          If you have ever seen two disk tools report completely different totals—or deleted huge folders without gaining free space—here is what macOS APFS is actually doing underneath.
+        </p>
+        <div class="subpage-meta">
+          <span class="meta-pill">By Ashwini Sharma</span>
+          <span class="meta-pill">December 2, 2026</span>
+          <span class="meta-pill">5 min read</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="subpage-body-inner prose-stack">
+        <div class="summary-grid">
+          <div class="summary-tile">
+            <strong>APFS Clone Math</strong>
+            <p>macOS shares physical blocks across copies; naive scanners double-count them.</p>
+          </div>
+          <div class="summary-tile">
+            <strong>iCloud Placeholders</strong>
+            <p>Careless scans can trigger accidental downloads from iCloud Drive.</p>
+          </div>
+          <div class="summary-tile">
+            <strong>Trash &amp; Snapshots</strong>
+            <p>Empty Trash and check local Time Machine snapshots when space lags behind.</p>
+          </div>
+        </div>
+
+        <article class="prose-card article-prose" data-scroll-zoom>
+          <h2>1. The APFS Clone Illusion (Why Two Apps Show Different Sizes)</h2>
+          <p>
+            Ever duplicated a 10 GB folder in Finder and noticed the paste finished in half a second without shrinking your free space?
+            On Apple File System (APFS), duplicating a file doesn&rsquo;t immediately copy every byte on your SSD. Instead, macOS creates a <strong>clone</strong> (or <strong>hard link</strong>) pointing to the exact same physical blocks on disk until one copy changes.
+          </p>
+          <p>
+            Older disk utilities simply walk every path and add up logical file sizes. That sounds reasonable until a photo library cache, Xcode simulator image, or duplicated folder makes them count the same physical blocks two or three times—telling you 520 GB is used on a 512 GB Mac.
+          </p>
+          <p>
+            <strong>Sectr deduplicates shared file blocks during scanning</strong>, so the storage breakdown you inspect inside the Sunburst ring matches what Finder and System Settings report.
+          </p>
+
+          <figure class="article-figure">
+            <img
+              src="../../assets/screenshots/storage-sunburst.png"
+              alt="Sectr interactive Sunburst map showing Mac storage categories matching Finder"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption>Sectr&rsquo;s Sunburst map shows big storage categories in the center ring and individual folders along the outer edges.</figcaption>
+          </figure>
+
+          <h2>2. Why Scanning Can Trigger Surprise iCloud Downloads</h2>
+          <p>
+            If you turn on <em>Optimize Mac Storage</em> for Desktop &amp; Documents or Photos, macOS keeps lightweight placeholder stubs on your Mac for older files while the actual data stays in iCloud.
+          </p>
+          <p>
+            Some disk scanners read file contents directly while fingerprinting or computing checksums—which quietly forces macOS to re-download gigabytes from iCloud right while you are trying to <em>free up</em> space. Sectr avoids touching cloud-only file payloads, measuring local disk usage while leaving cloud-only files in iCloud.
+          </p>
+
+          <h2>3. Where Real Reclaimable Space Usually Hides</h2>
+          <p>
+            Instead of deleting mysterious system folders (which can break macOS), most people recover 20–120 GB cleanly from four everyday spots:
+          </p>
+          <ul>
+            <li><strong>Old Installers &amp; Archives:</strong> Disc images (<code>.dmg</code>), installers (<code>.pkg</code>), and huge <code>.zip</code> exports left inside Downloads months after setup.</li>
+            <li><strong>Browser &amp; Mail Media:</strong> Accumulated PDF attachments, video clips in Messages, and gigabyte-sized browser cache folders.</li>
+            <li><strong>Builder &amp; Package Caches:</strong> Xcode <code>DerivedData</code>, old iOS simulators, <code>node_modules</code> from paused projects, plus <code>npm</code>, <code>pnpm</code>, <code>pip</code>, Cargo, and Gradle caches.</li>
+            <li><strong>Offline AI Weights:</strong> Forgotten multi-gigabyte models stored by local tools like Ollama, LM Studio, or Hugging Face.</li>
+          </ul>
+
+          <figure class="article-figure">
+            <img
+              src="../../assets/screenshots/growth-diff.png"
+              alt="Sectr Growth Diff view showing exactly which folders grew between two scans"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption>With What Grew? (Growth Diff), you can compare today&rsquo;s scan with last week to pinpoint exactly which folder suddenly expanded.</figcaption>
+          </figure>
+
+          <h2>4. Why Deleting Files Doesn&rsquo;t Always Update Free Space Immediately</h2>
+          <p>
+            Cleared 40 GB and System Settings still shows nearly the same available space? Two macOS mechanisms cause this almost every time:
+          </p>
+          <ol>
+            <li><strong>Trash-First Safety:</strong> Good Mac tools (including Sectr) move removed files to your <strong>Trash</strong> first so you can undo mistakes. Until you empty Trash, those blocks remain allocated on your SSD.</li>
+            <li><strong>Time Machine Local Snapshots:</strong> macOS keeps automatic local APFS snapshots for recovery and treats them as <em>purgeable space</em>. When your drive actually needs room—or after older snapshots age out—macOS releases them automatically.</li>
+          </ol>
+
+          <div class="article-callout">
+            <strong>Rule of thumb before cleaning anything:</strong> Never permanently wipe files sight-unseen. Review selected items in one list, move them to Trash first, reboot or check your critical apps, and empty Trash once you&rsquo;re sure everything works.
+          </div>
+        </article>
+
+        <article class="prose-card article-cta-card" data-reveal>
+          <h2>See where your Mac storage went in ~30 seconds</h2>
+          <p>
+            Sectr runs 100% locally on your Mac (Apple Silicon M1–M4, macOS 15+), never uploads telemetry, matches Finder totals, and moves selected clutter to Trash first.
+          </p>
+          <div class="cta-row" style="justify-content: flex-start; margin-top: 1.15rem;">
+            <a class="btn btn-primary" href="../../#download">Get Sectr Free for Mac</a>
+            <a class="btn btn-light-secondary" href="../">More Field Notes</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sectr for Mac · © 2026 Ashwini Sharma (Olix Studios)</span>
+      <ul class="footer-links">
+        <li><a href="../../">Overview</a></li>
+        <li><a href="../" aria-current="page">Blog</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="../../privacy/">Privacy</a></li>
+        <li><a href="../../changelog/">What's New</a></li>
+        <li><a href="../../terms/">Terms</a></li>
+        <li><a href="https://github.com/OlixIgnacious/sectr" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>

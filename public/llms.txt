@@ -14,6 +14,8 @@
 
 ## Canonical Pages
 - [Home & Interactive Sunburst](https://sectr.one/): Product overview, interactive 3D sunburst tour, feature views, FAQs, and download links.
+- [Blog & Field Notes](https://sectr.one/blog/): Guides on Mac storage behavior, APFS space accuracy, and safe cleanup.
+- [Why Your Mac Says Startup Disk Full](https://sectr.one/blog/why-your-mac-says-storage-is-full/): Deep dive on APFS clones, iCloud placeholders, Trash staging, and local Time Machine snapshots.
 - [Support & FAQ](https://sectr.one/support/): Permission setup guide, Finder size accuracy, Time Machine & Trash reclaim FAQ, and support contact.
 - [Privacy Policy](https://sectr.one/privacy/): On-device architecture, zero-telemetry commitment, and macOS permissions disclosures.
 - [Release Notes / Changelog](https://sectr.one/changelog/): Version history starting at v1.0.0.

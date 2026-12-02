@@ -37,6 +37,8 @@ function buildSitemapXml(baseUrl, lastmod) {
 
   const routes = [
     { path: '/', changefreq: 'weekly', priority: '1.0', images: heroImages },
+    { path: '/blog/', changefreq: 'weekly', priority: '0.9' },
+    { path: '/blog/why-your-mac-says-storage-is-full/', changefreq: 'monthly', priority: '0.85' },
     { path: '/support/', changefreq: 'monthly', priority: '0.8' },
     { path: '/privacy/', changefreq: 'monthly', priority: '0.7' },
     { path: '/changelog/', changefreq: 'weekly', priority: '0.7' },
@@ -141,6 +143,8 @@ function buildLlmsTxt(cfg) {
 
 ## Canonical Pages
 - [Home & Interactive Sunburst](${cfg.siteUrl}/): Product overview, interactive 3D sunburst tour, feature views, FAQs, and download links.
+- [Blog & Field Notes](${cfg.siteUrl}/blog/): Guides on Mac storage behavior, APFS space accuracy, and safe cleanup.
+- [Why Your Mac Says Startup Disk Full](${cfg.siteUrl}/blog/why-your-mac-says-storage-is-full/): Deep dive on APFS clones, iCloud placeholders, Trash staging, and local Time Machine snapshots.
 - [Support & FAQ](${cfg.siteUrl}/support/): Permission setup guide, Finder size accuracy, Time Machine & Trash reclaim FAQ, and support contact.
 - [Privacy Policy](${cfg.siteUrl}/privacy/): On-device architecture, zero-telemetry commitment, and macOS permissions disclosures.
 - [Release Notes / Changelog](${cfg.siteUrl}/changelog/): Version history starting at v${cfg.version}.
@@ -208,6 +212,8 @@ No. ${cfg.appName} performs no outbound telemetry or cloud uploads. Scan snapsho
 
 ## Official Links
 - Home: ${cfg.siteUrl}/
+- Blog: ${cfg.siteUrl}/blog/
+- Guide — Startup Disk Full & Finder Accuracy: ${cfg.siteUrl}/blog/why-your-mac-says-storage-is-full/
 - Support & FAQ: ${cfg.siteUrl}/support/
 - Privacy Policy: ${cfg.siteUrl}/privacy/
 - Release Notes: ${cfg.siteUrl}/changelog/
@@ -250,6 +256,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        blog: resolve(__dirname, 'blog/index.html'),
+        blogPostWhyFull: resolve(__dirname, 'blog/why-your-mac-says-storage-is-full/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
         support: resolve(__dirname, 'support/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
