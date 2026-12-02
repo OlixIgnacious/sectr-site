@@ -1,0 +1,31 @@
+# Sectr — Native Disk Space Analyzer & Clutter Cleaner for Mac
+
+> Sectr is a fast, private macOS app built by Ashwini Sharma (Olix Studios) that scans your Mac in seconds, shows where storage went as an interactive Sunburst map or Block View, tracks folder growth over time, and helps you safely clear developer & AI clutter.
+
+## Key Facts
+- **App Name:** Sectr
+- **Current Version:** 1.0.0
+- **Platform:** macOS 15.0 (Sequoia) or later (Apple Silicon native)
+- **Publisher:** Ashwini Sharma (Olix Studios)
+- **Distribution:** Mac App Store (Sandboxed) & Direct DMG / Homebrew (`brew install --cask OlixIgnacious/tap/sectr`)
+- **Privacy Guarantee:** 100% on-device. Zero telemetry, zero analytics, zero accounts, and zero iCloud file downloads during scans.
+
+## Canonical Pages
+- [Home & Interactive Sunburst](https://sectr.one/): Product overview, interactive 3D sunburst tour, feature views, and downloads.
+- [Support & FAQ](https://sectr.one/support/): Mac App Store Support URL, folder permission guide, Time Machine & Trash space FAQs, and issue reporting.
+- [Privacy Policy](https://sectr.one/privacy/): App Store Connect privacy disclosures, App Sandbox security-scoped bookmarks, and local storage details.
+- [Release Notes / Changelog](https://sectr.one/changelog/): Version history starting at v1.0.0.
+- [Terms & License](https://sectr.one/terms/): Mac App Store EULA & SNCL-1.0 open-source license summary.
+
+## Core Capabilities
+1. **Sunburst & Block View:** Explore millions of files visually; click any slice to drill into folders or hover for exact sizes.
+2. **Finder-Accurate Numbers:** Deduplicates shared APFS clones and hard links so totals match macOS Finder.
+3. **iCloud-Safe Scanning:** Skips downloading cloud-only files so your bandwidth and local disk stay untouched.
+4. **Dev & AI Clutter Cleaner:** Surfaces Xcode caches, package manager caches (npm, pnpm, pip, Cargo, Gradle, CocoaPods), project folders (node_modules, .venv, target), and local AI model weights (Ollama, Hugging Face, LM Studio, DiffusionBee) sorted by safety tier.
+5. **Growth History & Menu Bar Helper:** Compares saved local snapshots over time and shows free space from the macOS menu bar.
+6. **Trash-First Safety:** Never deletes files automatically; selected items are staged for review and moved to Trash.
+
+## Official Links
+- Source & Releases: https://github.com/OlixIgnacious/sectr
+- Bug Reports & Support: https://github.com/OlixIgnacious/sectr/issues
+- Email: ashwini.sharma0807@gmail.com

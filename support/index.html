@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Support &amp; FAQ | Sectr for Mac</title>
+  <meta name="description" content="Get help with Sectr for macOS: choosing folders, understanding Finder space vs Trash & Time Machine snapshots, safe cleanup, and contacting support.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="%SITE_URL%/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sectr">
+  <meta property="og:title" content="Support &amp; FAQ | Sectr for Mac">
+  <meta property="og:description" content="Setup guide, frequently asked questions, and support contact for Sectr on macOS.">
+  <meta property="og:url" content="%SITE_URL%/support/">
+  <meta property="og:image" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support &amp; FAQ | Sectr for Mac">
+  <meta name="twitter:description" content="Setup guide, frequently asked questions, and support contact for Sectr on macOS.">
+  <meta name="twitter:image" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../assets/sectr-logo.png">
+  <link rel="apple-touch-icon" href="../assets/sectr-logo.png">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "%SITE_URL%/support/#webpage",
+        "url": "%SITE_URL%/support/",
+        "name": "Support & FAQ | Sectr for Mac",
+        "description": "Official support and FAQ page for Sectr on macOS."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Sectr", "item": "%SITE_URL%/" },
+          { "@type": "ListItem", "position": 2, "name": "Support", "item": "%SITE_URL%/support/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why didn't my free space increase right after removing files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sectr moves items to your Trash first so you never lose anything by accident. Empty your Mac's Trash to reclaim the space immediately. Also, if Time Machine has recent local snapshots, macOS may hold onto that space briefly until it needs room."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do Sectr's folder sizes match Finder when other apps show larger totals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "macOS uses smart file copies and hard links that share the same physical blocks on disk. Sectr counts shared blocks once instead of twice, so your totals accurately match Finder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will scanning download my iCloud Drive files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Files stored only in iCloud Drive or other cloud folders stay in the cloud while Sectr measures your Mac."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I scan my whole Mac on the Mac App Store vs Direct version?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the Mac App Store version, choose any folder or drive you want to scan—Sectr remembers your chosen folders automatically. In the Direct DMG / Homebrew version, you can turn on Full Disk Access in System Settings > Privacy & Security > Full Disk Access to measure your entire drive including protected system folders."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../">
+        <img src="../assets/sectr-logo.png" alt="" width="30" height="30" fetchpriority="high">
+        <span>Sectr</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../">Overview</a></li>
+          <li><a href="../#features">Views</a></li>
+          <li><a href="./" aria-current="page">Support</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../changelog/">What's New</a></li>
+          <li><a class="nav-cta" href="../#download">Get Sectr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="subpage-hero-inner">
+        <nav class="crumb-nav" aria-label="Breadcrumb">
+          <a href="../">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Support &amp; FAQ</span>
+        </nav>
+        <h1>Help &amp; Support</h1>
+        <p class="subpage-lead">
+          Answers to common questions about scanning your Mac, safely freeing up space, and getting in touch with us.
+        </p>
+        <div class="subpage-meta">
+          <span class="meta-pill">Requires macOS 15.0 (Sequoia)+</span>
+          <span class="meta-pill">Apple Silicon Native</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="subpage-body-inner prose-stack">
+        <article class="prose-card" data-scroll-zoom>
+          <h2>Getting Started</h2>
+          <h3>Mac App Store Edition</h3>
+          <p>
+            Click <strong>Scan Folder</strong> or choose your Home folder / drive from the toolbar. Because the App Store edition respects Apple's App Sandbox, Sectr remembers the folders you pick so future scans start right away with no extra prompts.
+          </p>
+          <h3>Direct Download / Homebrew Edition</h3>
+          <p>
+            To measure every folder on your Mac (including Mail, Messages, Photos, and protected folders):
+          </p>
+          <ol>
+            <li>Open <strong>System Settings → Privacy &amp; Security → Full Disk Access</strong> (Sectr has a button that takes you straight there).</li>
+            <li>Turn on <strong>Sectr</strong>, then quit and reopen the app.</li>
+          </ol>
+        </article>
+
+        <div data-reveal>
+          <h2 class="faq-heading" style="font-size: 1.6rem;">Frequently Asked Questions</h2>
+          <section class="faq-list" aria-label="Support frequently asked questions">
+            <details class="faq-item" name="support-faq" open data-reveal style="--d: 40ms">
+              <summary>Why didn't my free space increase right after removing files?</summary>
+              <div class="faq-answer">
+                <p>Sectr always moves files to your <strong>Trash</strong> first instead of deleting them permanently—so files still occupy disk space until you empty the Trash.</p>
+                <p>If Time Machine has recent local snapshots on your Mac, macOS may also hold onto that space temporarily until it needs room.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="support-faq" data-reveal style="--d: 80ms">
+              <summary>Why do Sectr's folder sizes match Finder when other apps show larger totals?</summary>
+              <div class="faq-answer">
+                <p>macOS often stores copied files and hard links that share the exact same space on disk. Sectr counts shared space once instead of twice, so the numbers match what Finder reports.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="support-faq" data-reveal style="--d: 120ms">
+              <summary>Will scanning download my iCloud Drive files?</summary>
+              <div class="faq-answer">
+                <p>No. Files stored only in iCloud Drive or other cloud folders stay safely in the cloud while Sectr scans your Mac.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="support-faq" data-reveal style="--d: 160ms">
+              <summary>How does the Clutter Cleaner keep my projects safe?</summary>
+              <div class="faq-answer">
+                <p>Nothing is ever deleted automatically. Items you pick go into a review list first and wait for your confirmation. Safe caches (like old app build files and browser caches) move to Trash, while sensitive items stay untouched by default, and optional developer tools show their own safe cleanup steps.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="support-faq" data-reveal style="--d: 200ms">
+              <summary>Can Sectr check my storage automatically in the background?</summary>
+              <div class="faq-answer">
+                <p>Yes. Click the Sectr icon in your macOS menu bar to view live free space, enable <strong>Launch at Login</strong>, and turn on <strong>Daily Background Scan</strong> (which can wait until your MacBook is plugged into power).</p>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <article class="prose-card" data-reveal style="--d: 60ms">
+          <h2>Contact Support</h2>
+          <p>Found a bug, have a feature request, or need help with an App Store purchase?</p>
+          <ul>
+            <li><strong>Email support:</strong> <a href="mailto:%SUPPORT_EMAIL%">%SUPPORT_EMAIL%</a></li>
+            <li><strong>Bug reports &amp; feature requests:</strong> <a href="https://github.com/OlixIgnacious/sectr/issues" target="_blank" rel="noopener">Report an issue on GitHub</a></li>
+          </ul>
+          <p>When reporting an issue, please include your macOS version (e.g. macOS 15.2), Mac model (Apple Silicon), and Sectr version shown in the menu bar footer.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sectr for Mac · © 2026 Ashwini Sharma (Olix Studios)</span>
+      <ul class="footer-links">
+        <li><a href="../">Overview</a></li>
+        <li><a href="./" aria-current="page">Support</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="../changelog/">What's New</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="https://github.com/OlixIgnacious/sectr" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>

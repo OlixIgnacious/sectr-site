@@ -1,0 +1,16 @@
+{
+  "name": "Sectr for Mac",
+  "short_name": "Sectr",
+  "description": "See what's filling up your Mac, and safely clear it out.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/assets/sectr-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

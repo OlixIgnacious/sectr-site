@@ -1,0 +1,27 @@
+# Robots & AI Crawler Policy for Sectr
+User-agent: *
+Allow: /
+
+# Search & Generative AI crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://sectr.one/sitemap.xml

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Sectr — See what's filling up your Mac, and safely clear it out</title>
+  <meta name="description" content="Sectr is a fast, private Mac app that shows where your storage space went as an interactive map and helps you safely clear out hidden clutter.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="%SITE_URL%/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sectr">
+  <meta property="og:title" content="Sectr — See what's filling up your Mac, and safely clear it out">
+  <meta property="og:description" content="Scan your Mac in seconds, explore your folders visually, catch storage growth over time, and safely clear hidden clutter.">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:image" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Sectr showing Mac disk usage as an interactive Sunburst map">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sectr — Disk Space Analyzer for Mac">
+  <meta name="twitter:description" content="Scan your Mac in seconds, explore storage visually, and safely clear hidden clutter.">
+  <meta name="twitter:image" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./assets/sectr-logo.png">
+  <link rel="apple-touch-icon" href="./assets/sectr-logo.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "%SITE_URL%/#organization",
+        "name": "Olix Studios",
+        "founder": {
+          "@type": "Person",
+          "name": "Ashwini Sharma"
+        },
+        "url": "%SITE_URL%/",
+        "sameAs": ["https://github.com/OlixIgnacious/sectr"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "%SITE_URL%/#website",
+        "url": "%SITE_URL%/",
+        "name": "Sectr for Mac",
+        "publisher": { "@id": "%SITE_URL%/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "%SITE_URL%/#app",
+        "name": "Sectr",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 15.0 or later",
+        "softwareVersion": "1.0.0",
+        "description": "Fast, private Mac storage analyzer with an interactive Sunburst map, Block View, growth tracking over time, menu bar space meter, and Trash-first clutter cleanup.",
+        "author": { "@id": "%SITE_URL%/#organization" },
+        "downloadUrl": "https://github.com/OlixIgnacious/sectr/releases/download/v1.0.0/Sectr-macOS-v1.0.0.dmg",
+        "screenshot": [
+          "%SITE_URL%/assets/screenshots/storage-sunburst.png",
+          "%SITE_URL%/assets/screenshots/storage-treemap.png",
+          "%SITE_URL%/assets/screenshots/dev-bloat.png",
+          "%SITE_URL%/assets/screenshots/growth-diff.png"
+        ],
+        "featureList": [
+          "Interactive Sunburst and Block View folder explorer",
+          "Finder-accurate storage totals",
+          "iCloud-safe scanning without cloud downloads",
+          "Folder growth comparison over time",
+          "Trash-first clutter cleanup",
+          "macOS menu bar free space monitor"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Sectr upload my files or scan history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Sectr runs 100% on your Mac with zero accounts, zero tracking, and zero cloud uploads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Sectr delete files permanently right away?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Selected items go into a review list first and are moved to your Mac's Trash when you confirm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will scanning download files from iCloud Drive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Files stored only in iCloud Drive stay in the cloud while Sectr measures your Mac."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="home-spatial">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./">
+        <img src="./assets/sectr-logo.png" alt="" width="30" height="30" fetchpriority="high">
+        <span>Sectr</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./" aria-current="page">Overview</a></li>
+          <li><a href="#features">Views</a></li>
+          <li><a href="./support/">Support</a></li>
+          <li><a href="./privacy/">Privacy</a></li>
+          <li><a href="./changelog/">What's New</a></li>
+          <li><a class="nav-cta" href="#download">Get Sectr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Fixed Full-Page Three.js Canvas Stage -->
+  <div id="sunburst-stage" class="fixed-sunburst-stage" aria-label="Interactive 3D Sunburst Map">
+    <div id="sunburst-canvas" class="canvas-wrap">
+      <div id="center-hub-label" class="center-hub-label">
+        <span id="hub-name" class="hub-name">Your Mac</span>
+        <span id="hub-size" class="hub-size">469.21 GB</span>
+      </div>
+      <div id="canvas-tooltip" class="canvas-tooltip" hidden></div>
+    </div>
+  </div>
+
+  <!-- Root-Level Floating Dock (retracts automatically when scrolling into Showcase/Download) -->
+  <div id="stage-dock" class="stage-dock">
+    <div class="dock-left">
+      <div id="sunburst-breadcrumbs" class="stage-breadcrumbs" aria-label="Folder breadcrumbs"></div>
+      <div class="hud-readout" aria-live="polite">
+        <span id="hud-swatch" class="hud-swatch" aria-hidden="true"></span>
+        <span id="hud-path" class="hud-path">Macintosh HD · Drag to turn · Click any slice</span>
+        <span id="hud-meta" class="hud-meta">469.21 GB</span>
+      </div>
+    </div>
+
+    <div class="dock-right">
+      <button id="btn-spectrum" class="seg-btn" type="button" aria-pressed="true">Rainbow</button>
+      <button id="btn-tonal" class="seg-btn" type="button" aria-pressed="false">Warm</button>
+      <button id="btn-reset" class="seg-btn" type="button">Reset</button>
+      <button id="btn-play" class="seg-btn" type="button">Pause</button>
+    </div>
+  </div>
+
+  <!-- Continuous Scroll Journey Flowing Over & Beside the Moving 3D Sunburst -->
+  <main id="main-content" class="page-flow">
+    <!-- Band 1: Centered Hero -->
+    <section class="flow-hero" aria-labelledby="hero-title">
+      <div class="hero-header-block">
+        <div class="eyebrow-row">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Made for Mac · Fast &amp; Private</span>
+        </div>
+        <h1 id="hero-title">See what's filling up your <em>Mac</em>.</h1>
+        <p class="hero-sub">
+          Scan your storage in seconds, explore your folders visually, and safely clear out what you don't need.
+        </p>
+      </div>
+
+      <div class="hero-bottom-actions">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.98 1.08.08 2.16-.54 2.83-1.35Z"/></svg>
+            Get Sectr for Mac
+          </a>
+          <a class="btn btn-secondary" href="#features">
+            See Inside the App
+          </a>
+        </div>
+        <div class="cta-meta">Free for personal use · M1, M2, M3 &amp; M4 Macs · macOS 15+</div>
+        <div class="scroll-cue">
+          <span>Scroll to explore</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Sunburst Glides RIGHT & Expands; Story on LEFT -->
+    <section class="flow-band band-left" aria-label="Explore Folders and Hidden Clutter">
+      <div class="container">
+        <div class="glass-panel story-panel" data-reveal>
+          <span class="story-pill gold">Every Ring Opens Your Mac</span>
+          <h2>See every folder layer at a glance.</h2>
+          <p>
+            As you scroll, the rings open outward—showing big everyday categories like Photos, Apps, and Downloads in the center, and exact files along the outer edge.
+          </p>
+          <div class="mini-chips">
+            <span class="mini-chip">Photos &amp; Videos</span>
+            <span class="mini-chip">Old Installers</span>
+            <span class="mini-chip">Browser Caches</span>
+            <span class="mini-chip">Mail Attachments</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Sunburst Sweeps LEFT & Tilts; Story on RIGHT -->
+    <section class="flow-band band-right" aria-label="Safe Cleanup and History">
+      <div class="container">
+        <div class="glass-panel story-panel" data-reveal>
+          <span class="story-pill green">Trash-First &amp; Accurate</span>
+          <h2>Safe by design. Numbers match Finder.</h2>
+          <p>
+            Sectr never deletes anything on its own—selected items move to your Trash first. Cloud-only iCloud Drive files stay untouched in the cloud, and you can compare scans week to week to spot what grew.
+          </p>
+          <div class="mini-chips">
+            <span class="mini-chip">Trash-First Undo</span>
+            <span class="mini-chip">Zero iCloud Downloads</span>
+            <span class="mini-chip">Menu Bar Meter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Sunburst Expands Wide Around Frosted App Showcase -->
+    <section id="features" class="flow-showcase" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="glass-panel showcase-outer" data-scroll-zoom>
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Inside the App</div>
+              <h2 id="features-heading">Simple tools to see and <em>free up</em> space.</h2>
+            </div>
+            <p>Switch between visual maps, clear hidden clutter, and keep track of your storage—all right on your Mac.</p>
+          </div>
+
+          <div class="tab-strip" role="tablist" aria-label="Sectr app views">
+            <button class="view-tab" type="button" role="tab" aria-selected="true" data-view="sunburst">Sunburst Map</button>
+            <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="treemap">Block View</button>
+            <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="bloat">Clutter Cleaner</button>
+            <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="diff">What Grew?</button>
+            <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="menubar">Menu Bar</button>
+          </div>
+
+          <div class="showcase-frame dark-glass-frame">
+            <div id="mac-window" class="mac-window">
+              <img
+                id="showcase-img"
+                src="./assets/screenshots/storage-sunburst.png"
+                alt="Sectr showing Mac disk usage as a colorful Sunburst map"
+                width="1280"
+                height="800"
+                loading="lazy"
+              >
+            </div>
+            <div class="shot-notes">
+              <h3 id="showcase-title">See your whole Mac at a glance</h3>
+              <p id="showcase-desc">Every folder is drawn as a colorful ring. Big slices mean big folders—click any slice to zoom straight inside, or hover to see its exact size.</p>
+              <ul id="showcase-bullets" class="bullet-list">
+                <li><strong>Scans in about 30 seconds:</strong> Checks millions of files without slowing your Mac down.</li>
+                <li><strong>Numbers match Finder:</strong> Shared file copies are counted once, never twice.</li>
+                <li><strong>iCloud stays untouched:</strong> Files stored in iCloud stay in the cloud while Sectr scans.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="apple-bento-strip" aria-label="Key highlights">
+            <div class="apple-stat-tile" data-reveal style="--d: 40ms">
+              <strong>~30s</strong>
+              <span>Scans millions of files across your Mac</span>
+            </div>
+            <div class="apple-stat-tile" data-reveal style="--d: 100ms">
+              <strong>100%</strong>
+              <span>On-device &amp; private, with zero uploads</span>
+            </div>
+            <div class="apple-stat-tile" data-reveal style="--d: 160ms">
+              <strong>M1–M4</strong>
+              <span>Built natively for modern Macs</span>
+            </div>
+            <div class="apple-stat-tile" data-reveal style="--d: 220ms">
+              <strong>Trash-First</strong>
+              <span>Nothing erased without your say</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Sunburst Contracts Into Halo Behind Download & FAQ -->
+    <section id="download" class="flow-download" aria-labelledby="download-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="section-eyebrow">Made for Apple Silicon Macs (M1–M4)</div>
+            <h2 id="download-heading">Download Sectr and reclaim space <em>safely</em>.</h2>
+          </div>
+          <p>Free for personal use, runs 100% offline on your Mac, and moves items to Trash first—never deleted behind your back.</p>
+        </div>
+
+        <div class="glass-panel download-hero-panel" data-scroll-zoom>
+          <div>
+            <span class="bp-tag blue">Version 1.0.0 · macOS 15 Sequoia or later</span>
+            <h3 class="download-card-title">Ready in less than a minute</h3>
+            <p class="download-card-copy">
+              Built by an indie Mac developer—no subscriptions, no accounts, and no scary automatic cleaners.
+            </p>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/OlixIgnacious/sectr/releases/download/v1.0.0/Sectr-macOS-v1.0.0.dmg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download for Mac (Free)
+              </a>
+              <span class="meta-pill">Mac App Store · Coming Soon</span>
+            </div>
+            <p class="download-note">
+              For Apple Silicon Macs (M1–M4 only) · Tip: turn on Full Disk Access in System Settings when prompted so Photos, Mail, and Downloads are included.
+            </p>
+          </div>
+
+          <ol class="install-steps" aria-label="How to install Sectr">
+            <li><span class="step-num">1</span><span>Open the downloaded <strong>Sectr-macOS-v1.0.0.dmg</strong> installer file.</span></li>
+            <li><span class="step-num">2</span><span>Drag <strong>Sectr</strong> into your <strong>Applications</strong> folder.</span></li>
+            <li><span class="step-num">3</span><span>Open Sectr and click <strong>Scan</strong>—your map appears in seconds.</span></li>
+          </ol>
+        </div>
+
+        <div class="blueprint-grid">
+          <article class="glass-panel bp-card" data-reveal style="--d: 40ms">
+            <span class="bp-tag">100% On-Device</span>
+            <h3>Private by Design</h3>
+            <p>No accounts, no analytics, and nothing ever uploaded. All scan history stays safely on your Mac.</p>
+            <div class="bp-card-links">
+              <a class="bp-link" href="./privacy/">Read Privacy Policy →</a>
+            </div>
+          </article>
+
+          <article class="glass-panel bp-card" data-reveal style="--d: 110ms">
+            <span class="bp-tag warm">Help &amp; Guides</span>
+            <h3>Friendly Support</h3>
+            <p>Clear answers on choosing folders, understanding Time Machine space, Trash staging, and contacting us.</p>
+            <div class="bp-card-links">
+              <a class="bp-link" href="./support/">Visit Support &amp; FAQ →</a>
+            </div>
+          </article>
+
+          <article class="glass-panel bp-card" data-reveal style="--d: 180ms">
+            <span class="bp-tag blue">Version 1.0.0</span>
+            <h3>What's New &amp; Terms</h3>
+            <p>See what shipped in v1.0.0 for Apple Silicon Macs, or review the Mac App Store license and terms.</p>
+            <div class="bp-card-links">
+              <a class="bp-link" href="./changelog/">What's New →</a>
+              <a class="bp-link-muted" href="./terms/">Terms →</a>
+            </div>
+          </article>
+        </div>
+
+        <details class="glass-panel dev-disclosure" data-reveal>
+          <summary>For developers: Install via Homebrew or inspect the source on GitHub</summary>
+          <div class="dev-disclosure-body">
+            <div class="brew-pill">
+              <code>brew install --cask OlixIgnacious/tap/sectr</code>
+              <button class="copy-btn" type="button" data-copy="brew install --cask OlixIgnacious/tap/sectr">Copy</button>
+            </div>
+            <a class="bp-link" href="https://github.com/OlixIgnacious/sectr/releases" target="_blank" rel="noopener">All GitHub Releases →</a>
+          </div>
+        </details>
+
+        <div class="faq-section-wrap" data-reveal>
+          <h3 class="faq-heading">Quick Questions</h3>
+          <section class="faq-list dark-faq-list" aria-label="Frequently asked questions">
+            <details class="glass-panel faq-item" name="home-faq">
+              <summary>Does Sectr upload my files or scan history?</summary>
+              <div class="faq-answer">
+                <p>No. Sectr runs completely on your Mac with zero accounts, zero tracking, and zero cloud uploads.</p>
+              </div>
+            </details>
+            <details class="glass-panel faq-item" name="home-faq">
+              <summary>Does Sectr delete files permanently right away?</summary>
+              <div class="faq-answer">
+                <p>No. Items you pick go into a review list first and are moved to your Trash when you confirm, so you stay in control.</p>
+              </div>
+            </details>
+            <details class="glass-panel faq-item" name="home-faq">
+              <summary>Will scanning download files from iCloud Drive?</summary>
+              <div class="faq-answer">
+                <p>No. Files stored only in iCloud Drive stay in the cloud while Sectr measures your Mac.</p>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sectr for Mac · © 2026 Ashwini Sharma (Olix Studios)</span>
+      <ul class="footer-links">
+        <li><a href="./" aria-current="page">Overview</a></li>
+        <li><a href="./support/">Support</a></li>
+        <li><a href="./privacy/">Privacy</a></li>
+        <li><a href="./changelog/">What's New</a></li>
+        <li><a href="./terms/">Terms</a></li>
+        <li><a href="https://github.com/OlixIgnacious/sectr" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
