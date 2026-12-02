@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Blog — Mac Storage Guides &amp; Insights | Sectr</title>
+  <meta name="description" content="Practical guides on understanding Mac storage, APFS space, System Data, iCloud files, and safely clearing clutter without breaking macOS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="%SITE_URL%/blog/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="%SITE_URL%/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Sectr">
+  <meta property="og:title" content="Blog — Mac Storage Guides &amp; Insights | Sectr">
+  <meta property="og:description" content="Clear guides on Mac storage, Finder accuracy, APFS space, and cleaning hidden clutter safely.">
+  <meta property="og:url" content="%SITE_URL%/blog/">
+  <meta property="og:image" content="%SITE_URL%/assets/og-card.png">
+  <meta property="og:image:secure_url" content="%SITE_URL%/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sectr — See what's filling up your Mac">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog — Mac Storage Guides &amp; Insights | Sectr">
+  <meta name="twitter:description" content="Clear guides on Mac storage, Finder accuracy, APFS space, and cleaning hidden clutter safely.">
+  <meta name="twitter:image" content="%SITE_URL%/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Sectr — See what's filling up your Mac">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../assets/sectr-logo.png">
+  <link rel="apple-touch-icon" href="../assets/sectr-logo.png">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "%SITE_URL%/blog/#blog",
+        "url": "%SITE_URL%/blog/",
+        "name": "Sectr Blog",
+        "description": "Guides on Mac disk space, APFS storage behavior, and safe cleanup.",
+        "inLanguage": "en-US",
+        "isPartOf": { "@id": "%SITE_URL%/#website" },
+        "publisher": { "@id": "%SITE_URL%/#organization" },
+        "blogPost": [
+          {
+            "@type": "BlogPosting",
+            "@id": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/#post",
+            "url": "%SITE_URL%/blog/why-your-mac-says-storage-is-full/",
+            "headline": "Why Your Mac Says \"Startup Disk Full\" — And Why Cleaner Apps Disagree With Finder",
+            "datePublished": "%LASTMOD%",
+            "dateModified": "%LASTMOD%",
+            "author": { "@type": "Person", "name": "Ashwini Sharma" },
+            "image": "%SITE_URL%/assets/screenshots/storage-sunburst.png"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Sectr", "item": "%SITE_URL%/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "%SITE_URL%/blog/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../">
+        <img src="../assets/sectr-logo.png" alt="" width="30" height="30" fetchpriority="high">
+        <span>Sectr</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../">Overview</a></li>
+          <li><a href="../#features">Views</a></li>
+          <li><a href="./" aria-current="page">Blog</a></li>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../changelog/">What's New</a></li>
+          <li><a class="nav-cta" href="../#download">Get Sectr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="subpage-hero-inner">
+        <nav class="crumb-nav" aria-label="Breadcrumb">
+          <a href="../">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Blog</span>
+        </nav>
+        <h1>Storage Field Notes</h1>
+        <p class="subpage-lead">
+          Plain-language guides on how macOS actually measures your drive, where hidden clutter hides, and how to reclaim space safely.
+        </p>
+        <div class="subpage-meta">
+          <span class="meta-pill">APFS Deep Dives</span>
+          <span class="meta-pill">Safe Cleanup</span>
+          <span class="meta-pill">Apple Silicon Macs</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="subpage-body-inner prose-stack">
+        <article class="prose-card blog-featured-card" data-scroll-zoom>
+          <a class="blog-card-thumb" href="./why-your-mac-says-storage-is-full/">
+            <img
+              src="../assets/screenshots/storage-sunburst.png"
+              alt="Sectr showing Mac disk usage as an interactive Sunburst map"
+              width="1280"
+              height="800"
+              loading="eager"
+            >
+          </a>
+          <div class="blog-card-body">
+            <div class="blog-meta-row">
+              <span class="blog-tag">Guide · Mac Storage</span>
+              <span>December 2, 2026</span>
+              <span>·</span>
+              <span>5 min read</span>
+            </div>
+            <h2>
+              <a class="blog-title-link" href="./why-your-mac-says-storage-is-full/">
+                Why Your Mac Says &ldquo;Startup Disk Full&rdquo; — And Why Cleaner Apps Disagree With Finder
+              </a>
+            </h2>
+            <p>
+              Ever wonder why a disk utility claims your Home folder is 60 GB larger than macOS Finder reports—or why deleting huge files doesn&rsquo;t free space right away? Here is how APFS clones, iCloud placeholders, Trash staging, and local Time Machine snapshots work behind the scenes.
+            </p>
+            <div class="blog-card-footer">
+              <span>By Ashwini Sharma</span>
+              <a class="blog-read-link" href="./why-your-mac-says-storage-is-full/">Read the full guide →</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="summary-grid" data-reveal>
+          <div class="summary-tile">
+            <strong>Need quick help?</strong>
+            <p>Check setup steps, Full Disk Access tips, and answers in <a href="../support/">Support &amp; FAQ</a>.</p>
+          </div>
+          <div class="summary-tile">
+            <strong>Explore the app</strong>
+            <p>Try the live 3D storage map or inspect screenshots on the <a href="../">Overview</a> page.</p>
+          </div>
+          <div class="summary-tile">
+            <strong>Download Sectr</strong>
+            <p>Free for personal use on Apple Silicon Macs (M1–M4) at <a href="../#download">Get Sectr</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sectr for Mac · © 2026 Ashwini Sharma (Olix Studios)</span>
+      <ul class="footer-links">
+        <li><a href="../">Overview</a></li>
+        <li><a href="./" aria-current="page">Blog</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="../changelog/">What's New</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="https://github.com/OlixIgnacious/sectr" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>
