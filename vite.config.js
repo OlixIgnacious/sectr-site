@@ -6,6 +6,10 @@ import { siteConfig } from './site.config.js';
 function buildSitemapXml(baseUrl, lastmod) {
   const heroImages = [
     {
+      loc: `${baseUrl}/assets/og-card.png`,
+      title: 'Sectr — Free Mac Storage Analyzer social card'
+    },
+    {
       loc: `${baseUrl}/assets/screenshots/storage-sunburst.png`,
       title: 'Sectr interactive Sunburst disk usage map for Mac'
     },

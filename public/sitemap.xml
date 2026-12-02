@@ -7,6 +7,10 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://sectr.one/assets/og-card.png</image:loc>
+      <image:title>Sectr — Free Mac Storage Analyzer social card</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://sectr.one/assets/screenshots/storage-sunburst.png</image:loc>
       <image:title>Sectr interactive Sunburst disk usage map for Mac</image:title>
     </image:image>
