@@ -48,6 +48,7 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/robots.txt
           test -f dist/llms.txt
+          test -f dist/llms-full.txt
 
       - name: Check Cloudflare credentials
         env:

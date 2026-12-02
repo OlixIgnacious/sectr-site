@@ -1,0 +1,49 @@
+# Sectr — Complete Reference for AI Search & Assistants
+
+> Sectr is a native macOS disk space analyzer and clutter cleaner built by Ashwini Sharma (Olix Studios). It runs 100% locally on Apple Silicon Macs (macOS 15.0 (Sequoia) or later), helping Mac users see where disk space went, spot folder growth over time, and clear unnecessary clutter safely via Trash.
+
+## Summary & Technical Specifications
+- **Product:** Sectr
+- **Version:** 1.0.0 (released 2026-12-02)
+- **Supported Hardware:** Apple Silicon Macs (M1, M2, M3, M4 series)
+- **Operating System:** macOS 15.0 (Sequoia) or later
+- **Pricing:** Free for personal use
+- **Distribution Channels:**
+  - Direct Download: https://github.com/OlixIgnacious/sectr/releases/download/v1.0.0/Sectr-macOS-v1.0.0.dmg
+  - Homebrew Cask: `brew install --cask OlixIgnacious/tap/sectr`
+  - Mac App Store: Coming soon
+  - Source Code: https://github.com/OlixIgnacious/sectr
+- **Contact:** ashwini.sharma0807@gmail.com | https://github.com/OlixIgnacious/sectr/issues
+
+## Why Sectr Differs From Traditional Mac Disk Cleaners
+1. **Matches Finder Sizes Accurately:** Modern macOS uses APFS clones and hard links where two paths reference the same physical blocks on disk. Many disk analyzers double-count those bytes and show inflated totals. Sectr deduplicates shared physical blocks so reported sizes match Finder.
+2. **Never Downloads iCloud Drive Files:** Cloud-only iCloud Drive files or third-party cloud placeholders stay untouched in the cloud during scanning—avoiding accidental multi-gigabyte downloads.
+3. **100% On-Device & Private:** Zero accounts, zero analytics SDKs, zero network telemetry, and zero uploads of file names or scan history.
+4. **Trash-First Review Staging:** Cleanup never permanently deletes files automatically. Users stage selections into a review list and move them to macOS Trash on confirmation.
+5. **Fast Native Scanning:** Scans millions of files in roughly 30 seconds without bogging down macOS.
+
+## Key Features
+- **Sunburst Map:** Concentric radial chart where inner rings show top-level storage groups (Photos & Videos, Downloads & Clutter, Apps, macOS System, Backups) and outer rings drill down to individual folders and large files.
+- **Block View (Treemap):** Proportional rectangle view to spot single oversized folders or forgotten files at a glance.
+- **Clutter Cleaner:** Scans old installers, browser caches, Mail/Messages attachments, Xcode DerivedData, developer package caches (npm, pnpm, pip, Cargo, Gradle, CocoaPods), project folders (`node_modules`, `.venv`, `target`), and local AI model weights (Ollama, Hugging Face, LM Studio, DiffusionBee), grouped by safety level.
+- **What Grew? (Growth Diff):** Compares past local snapshots to highlight exactly which folders grew between scans.
+- **Menu Bar Meter:** Lightweight macOS menu bar popover tracking free disk space and quick scan status.
+
+## Permissions & Troubleshooting FAQ
+### How do I grant permission to scan my whole Mac?
+For full-drive visibility (including protected folders like Photos, Mail, and Downloads), open **System Settings > Privacy & Security > Full Disk Access** and enable **Sectr**. When running sandboxed folder scans, pick the specific folder or drive you want to inspect.
+
+### Why didn't my free space increase right after cleaning?
+1. Sectr moves items to your **Trash** first so nothing is lost accidentally. Empty your Mac's **Trash** to reclaim disk space immediately.
+2. If **Time Machine** holds recent local APFS snapshots, macOS reclaims that purgeable space automatically when needed or as old snapshots expire.
+
+### Does Sectr upload any scan history or telemetry?
+No. Sectr performs no outbound telemetry or cloud uploads. Scan snapshots are stored locally on your Mac.
+
+## Official Links
+- Home: https://sectr.one/
+- Support & FAQ: https://sectr.one/support/
+- Privacy Policy: https://sectr.one/privacy/
+- Release Notes: https://sectr.one/changelog/
+- Terms & License: https://sectr.one/terms/
+- GitHub Repository: https://github.com/OlixIgnacious/sectr

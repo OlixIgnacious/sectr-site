@@ -1,10 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sectr.one/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://sectr.one/assets/screenshots/storage-sunburst.png</image:loc>
+      <image:title>Sectr interactive Sunburst disk usage map for Mac</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sectr.one/assets/screenshots/storage-treemap.png</image:loc>
+      <image:title>Sectr Block View folder breakdown for macOS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sectr.one/assets/screenshots/dev-bloat.png</image:loc>
+      <image:title>Sectr Clutter Cleaner showing caches and old installers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sectr.one/assets/screenshots/growth-diff.png</image:loc>
+      <image:title>Sectr storage growth comparison over time</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sectr.one/assets/screenshots/menubar-popover.png</image:loc>
+      <image:title>Sectr macOS menu bar free space meter</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sectr.one/assets/sectr-logo.png</image:loc>
+      <image:title>Sectr app icon</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sectr.one/support/</loc>

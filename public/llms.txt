@@ -1,31 +1,35 @@
-# Sectr — Native Disk Space Analyzer & Clutter Cleaner for Mac
+# Sectr — Disk Space Analyzer & Storage Cleaner for Mac
 
-> Sectr is a fast, private macOS app built by Ashwini Sharma (Olix Studios) that scans your Mac in seconds, shows where storage went as an interactive Sunburst map or Block View, tracks folder growth over time, and helps you safely clear developer & AI clutter.
+> Sectr is a fast, private macOS utility built by Ashwini Sharma (Olix Studios) that scans Apple Silicon Macs in seconds, visualizes folders with interactive Sunburst and Block views, tracks storage growth over time, and helps you safely move clutter to Trash.
 
 ## Key Facts
 - **App Name:** Sectr
 - **Current Version:** 1.0.0
-- **Platform:** macOS 15.0 (Sequoia) or later (Apple Silicon native)
+- **Price & Licensing:** Free for personal use (SNCL-1.0 source license)
+- **System Requirements:** macOS 15.0 (Sequoia) or later, Apple Silicon Macs (M1, M2, M3, M4)
 - **Publisher:** Ashwini Sharma (Olix Studios)
-- **Distribution:** Mac App Store (Sandboxed) & Direct DMG / Homebrew (`brew install --cask OlixIgnacious/tap/sectr`)
-- **Privacy Guarantee:** 100% on-device. Zero telemetry, zero analytics, zero accounts, and zero iCloud file downloads during scans.
+- **Download:** Direct DMG (`Sectr-macOS-v1.0.0.dmg`) & Homebrew (`brew install --cask OlixIgnacious/tap/sectr`); Mac App Store coming soon
+- **Privacy Guarantee:** 100% on-device. Zero telemetry, zero accounts, zero analytics, and zero iCloud Drive file downloads during scans.
+- **Full AI Knowledge Base:** https://sectr.one/llms-full.txt
 
 ## Canonical Pages
-- [Home & Interactive Sunburst](https://sectr.one/): Product overview, interactive 3D sunburst tour, feature views, and downloads.
-- [Support & FAQ](https://sectr.one/support/): Mac App Store Support URL, folder permission guide, Time Machine & Trash space FAQs, and issue reporting.
-- [Privacy Policy](https://sectr.one/privacy/): App Store Connect privacy disclosures, App Sandbox security-scoped bookmarks, and local storage details.
+- [Home & Interactive Sunburst](https://sectr.one/): Product overview, interactive 3D sunburst tour, feature views, FAQs, and download links.
+- [Support & FAQ](https://sectr.one/support/): Permission setup guide, Finder size accuracy, Time Machine & Trash reclaim FAQ, and support contact.
+- [Privacy Policy](https://sectr.one/privacy/): On-device architecture, zero-telemetry commitment, and macOS permissions disclosures.
 - [Release Notes / Changelog](https://sectr.one/changelog/): Version history starting at v1.0.0.
-- [Terms & License](https://sectr.one/terms/): Mac App Store EULA & SNCL-1.0 open-source license summary.
+- [Terms & License](https://sectr.one/terms/): Terms of use and SNCL-1.0 license summary.
 
 ## Core Capabilities
 1. **Sunburst & Block View:** Explore millions of files visually; click any slice to drill into folders or hover for exact sizes.
 2. **Finder-Accurate Numbers:** Deduplicates shared APFS clones and hard links so totals match macOS Finder.
-3. **iCloud-Safe Scanning:** Skips downloading cloud-only files so your bandwidth and local disk stay untouched.
-4. **Dev & AI Clutter Cleaner:** Surfaces Xcode caches, package manager caches (npm, pnpm, pip, Cargo, Gradle, CocoaPods), project folders (node_modules, .venv, target), and local AI model weights (Ollama, Hugging Face, LM Studio, DiffusionBee) sorted by safety tier.
-5. **Growth History & Menu Bar Helper:** Compares saved local snapshots over time and shows free space from the macOS menu bar.
-6. **Trash-First Safety:** Never deletes files automatically; selected items are staged for review and moved to Trash.
+3. **iCloud-Safe Scanning:** Skips downloading cloud-only files so bandwidth and local storage stay untouched.
+4. **Clutter Cleaner:** Identifies safe-to-clear caches, old installers, Xcode/package manager caches, and offline AI models sorted by safety tier.
+5. **What Grew? & Menu Bar Meter:** Compares local scan snapshots week to week and monitors free space from the menu bar.
+6. **Trash-First Safety:** Selected items are staged for review and moved to Trash first—never permanently deleted automatically.
 
 ## Official Links
+- Website: https://sectr.one/
 - Source & Releases: https://github.com/OlixIgnacious/sectr
+- Direct DMG (v1.0.0): https://github.com/OlixIgnacious/sectr/releases/download/v1.0.0/Sectr-macOS-v1.0.0.dmg
 - Bug Reports & Support: https://github.com/OlixIgnacious/sectr/issues
 - Email: ashwini.sharma0807@gmail.com

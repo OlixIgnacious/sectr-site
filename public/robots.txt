@@ -1,9 +1,15 @@
-# Robots & AI Crawler Policy for Sectr
+# Robots & AI Search Crawler Policy for Sectr
+# llms-txt: https://sectr.one/llms.txt
+# llms-full-txt: https://sectr.one/llms-full.txt
+
 User-agent: *
 Allow: /
 
-# Search & Generative AI crawlers
+# Search engines
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
@@ -12,7 +18,14 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+# AI answer & search assistants
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -22,6 +35,15 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://sectr.one/sitemap.xml

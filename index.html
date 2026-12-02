@@ -8,12 +8,16 @@
   <meta name="description" content="Sectr is a fast, private Mac app that shows where your storage space went as an interactive map and helps you safely clear out hidden clutter.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="%SITE_URL%/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="%SITE_URL%/llms.txt">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Sectr">
   <meta property="og:title" content="Sectr — See what's filling up your Mac, and safely clear it out">
   <meta property="og:description" content="Scan your Mac in seconds, explore your folders visually, catch storage growth over time, and safely clear hidden clutter.">
   <meta property="og:url" content="%SITE_URL%/">
   <meta property="og:image" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <meta property="og:image:secure_url" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="800">
   <meta property="og:image:alt" content="Sectr showing Mac disk usage as an interactive Sunburst map">
@@ -21,6 +25,7 @@
   <meta name="twitter:title" content="Sectr — Disk Space Analyzer for Mac">
   <meta name="twitter:description" content="Scan your Mac in seconds, explore storage visually, and safely clear hidden clutter.">
   <meta name="twitter:image" content="%SITE_URL%/assets/screenshots/storage-sunburst.png">
+  <meta name="twitter:image:alt" content="Sectr showing Mac disk usage as an interactive Sunburst map">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,11 +41,19 @@
         "@type": "Organization",
         "@id": "%SITE_URL%/#organization",
         "name": "Olix Studios",
+        "url": "%SITE_URL%/",
+        "logo": "%SITE_URL%/assets/sectr-logo.png",
+        "email": "%SUPPORT_EMAIL%",
         "founder": {
           "@type": "Person",
           "name": "Ashwini Sharma"
         },
-        "url": "%SITE_URL%/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "%SUPPORT_EMAIL%",
+          "url": "%SITE_URL%/support/"
+        },
         "sameAs": ["https://github.com/OlixIgnacious/sectr"]
       },
       {
@@ -48,27 +61,50 @@
         "@id": "%SITE_URL%/#website",
         "url": "%SITE_URL%/",
         "name": "Sectr for Mac",
+        "inLanguage": "en-US",
         "publisher": { "@id": "%SITE_URL%/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "%SITE_URL%/#webpage",
+        "url": "%SITE_URL%/",
+        "name": "Sectr — See what's filling up your Mac, and safely clear it out",
+        "isPartOf": { "@id": "%SITE_URL%/#website" },
+        "about": { "@id": "%SITE_URL%/#app" },
+        "primaryImageOfPage": "%SITE_URL%/assets/screenshots/storage-sunburst.png",
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-02",
+        "dateModified": "%LASTMOD%"
       },
       {
         "@type": "SoftwareApplication",
         "@id": "%SITE_URL%/#app",
         "name": "Sectr",
+        "url": "%SITE_URL%/",
         "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Disk Space Analyzer",
         "operatingSystem": "macOS 15.0 or later",
+        "processorRequirements": "Apple Silicon (M1, M2, M3, M4)",
         "softwareVersion": "1.0.0",
+        "datePublished": "2026-12-02",
+        "releaseNotes": "%SITE_URL%/changelog/",
+        "license": "https://github.com/OlixIgnacious/sectr/blob/main/LICENSE",
+        "image": "%SITE_URL%/assets/sectr-logo.png",
         "description": "Fast, private Mac storage analyzer with an interactive Sunburst map, Block View, growth tracking over time, menu bar space meter, and Trash-first clutter cleanup.",
         "author": { "@id": "%SITE_URL%/#organization" },
+        "publisher": { "@id": "%SITE_URL%/#organization" },
         "downloadUrl": "https://github.com/OlixIgnacious/sectr/releases/download/v1.0.0/Sectr-macOS-v1.0.0.dmg",
+        "installUrl": "https://github.com/OlixIgnacious/sectr/releases/download/v1.0.0/Sectr-macOS-v1.0.0.dmg",
         "screenshot": [
           "%SITE_URL%/assets/screenshots/storage-sunburst.png",
           "%SITE_URL%/assets/screenshots/storage-treemap.png",
           "%SITE_URL%/assets/screenshots/dev-bloat.png",
-          "%SITE_URL%/assets/screenshots/growth-diff.png"
+          "%SITE_URL%/assets/screenshots/growth-diff.png",
+          "%SITE_URL%/assets/screenshots/menubar-popover.png"
         ],
         "featureList": [
           "Interactive Sunburst and Block View folder explorer",
-          "Finder-accurate storage totals",
+          "Finder-accurate APFS clone deduplicated storage totals",
           "iCloud-safe scanning without cloud downloads",
           "Folder growth comparison over time",
           "Trash-first clutter cleanup",
@@ -77,7 +113,8 @@
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
         }
       },
       {
