@@ -376,9 +376,11 @@ a {
 
 .fixed-sunburst-stage {
   position: fixed;
-  inset: var(--header-h) 0 0 0;
+  inset: 0;
   z-index: 1;
   overflow: hidden;
+  contain: layout size style;
+  transform: translateZ(0);
 }
 
 .canvas-wrap {
@@ -609,10 +611,10 @@ a {
 }
 
 .glass-panel {
-  background: rgba(14, 16, 23, 0.72);
+  background: rgba(14, 16, 23, 0.74);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
 }
 

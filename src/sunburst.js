@@ -292,13 +292,13 @@ export function initSunburstHero({
     alpha: true,
     powerPreference: 'high-performance'
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setSize(container.clientWidth, Math.max(1, container.clientHeight));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   container.appendChild(renderer.domElement);
 
-  const envRT = createStudioEnvironment(renderer);
+  let envRT = createStudioEnvironment(renderer);
   scene.environment = envRT.texture;
   scene.environmentIntensity = 0.78;
 
@@ -483,7 +483,7 @@ export function initSunburstHero({
   // Calibrated keyframes aligned to actual DOM sections (0.0, 0.25, 0.50, 0.75, 1.0)
   // Sized so Hero clears headline + CTAs cleanly, Band 2/3 clear story-panels, Band 4 expands wide, Band 5 glows behind glass
   const PAGE_KEYFRAMES = [
-    { t: 0.00, x: 0.0,  y: -0.08, z: 0.0, scale: 0.72, explode: 0.00, rotX: 0.22, rotY: -0.06, rotZ: 0.00, focusClutter: 0.0, hubAlpha: 1.0 },
+    { t: 0.00, x: 0.0,  y: -0.14, z: 0.0, scale: 0.72, explode: 0.00, rotX: 0.22, rotY: -0.06, rotZ: 0.00, focusClutter: 0.0, hubAlpha: 1.0 },
     { t: 0.25, x: 2.55, y:  0.00, z: 0.2, scale: 0.84, explode: 0.72, rotX: 0.36, rotY: -0.32, rotZ: 0.45, focusClutter: 1.0, hubAlpha: 1.0 },
     { t: 0.50, x: -2.6, y:  0.00, z: 0.2, scale: 0.86, explode: 0.52, rotX: 0.32, rotY: 0.34,  rotZ: 1.05, focusClutter: 0.2, hubAlpha: 1.0 },
     { t: 0.75, x: 0.0,  y:  0.10, z: 1.1, scale: 1.48, explode: 1.20, rotX: 0.14, rotY: 0.00,  rotZ: 1.65, focusClutter: 0.0, hubAlpha: 0.0 },
@@ -750,26 +750,64 @@ export function initSunburstHero({
     }
   });
 
+  let lastMeasuredW = container.clientWidth;
+  let lastMeasuredH = Math.max(1, container.clientHeight);
+  let pendingResize = null;
+
   const resizeObserver = new ResizeObserver(() => {
     const w = container.clientWidth;
     const h = Math.max(1, container.clientHeight);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    if (w > 0 && (w !== lastMeasuredW || h !== lastMeasuredH)) {
+      pendingResize = { w, h };
+    }
   });
   resizeObserver.observe(container);
 
   let rafId = 0;
   let lastTime = performance.now();
+  let contextLost = false;
+
+  const onContextLost = (e) => {
+    e.preventDefault();
+    contextLost = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  const onContextRestored = () => {
+    contextLost = false;
+    if (envRT) envRT.dispose();
+    envRT = createStudioEnvironment(renderer);
+    scene.environment = envRT.texture;
+    lastTime = performance.now();
+    if (!rafId) rafId = requestAnimationFrame(animate);
+  };
+
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
 
   function animate(now) {
+    if (contextLost) return;
     rafId = requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-    const elapsedSinceBuild = (now - ringBuildTime) / 1000;
 
-    const cw = container.clientWidth;
-    const ch = Math.max(1, container.clientHeight);
+    // Apply canvas resizes synchronously right before rendering so buffer never clears between frames
+    if (pendingResize) {
+      lastMeasuredW = pendingResize.w;
+      lastMeasuredH = pendingResize.h;
+      pendingResize = null;
+      camera.aspect = lastMeasuredW / lastMeasuredH;
+      camera.updateProjectionMatrix();
+      renderer.setSize(lastMeasuredW, lastMeasuredH);
+    }
+
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    const elapsedSinceBuild = Math.max(0, (now - ringBuildTime) / 1000);
+
+    const cw = lastMeasuredW;
+    const ch = lastMeasuredH;
     const aspect = cw / ch;
     const narrow = cw < 900;
     const midWidth = cw >= 900 && cw < 1340;
@@ -897,6 +935,8 @@ export function initSunburstHero({
     destroy() {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       clearWedges();
       guideMeshes.forEach((m) => {
         m.geometry.dispose();
