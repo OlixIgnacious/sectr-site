@@ -483,7 +483,7 @@ export function initSunburstHero({
   // Calibrated keyframes aligned to actual DOM sections (0.0, 0.25, 0.50, 0.75, 1.0)
   // Sized so Hero clears headline + CTAs cleanly, Band 2/3 clear story-panels, Band 4 expands wide, Band 5 glows behind glass
   const PAGE_KEYFRAMES = [
-    { t: 0.00, x: 0.0,  y:  0.02, z: 0.0, scale: 0.78, explode: 0.00, rotX: 0.22, rotY: -0.06, rotZ: 0.00, focusClutter: 0.0, hubAlpha: 1.0 },
+    { t: 0.00, x: 0.0,  y: -0.08, z: 0.0, scale: 0.72, explode: 0.00, rotX: 0.22, rotY: -0.06, rotZ: 0.00, focusClutter: 0.0, hubAlpha: 1.0 },
     { t: 0.25, x: 2.55, y:  0.00, z: 0.2, scale: 0.84, explode: 0.72, rotX: 0.36, rotY: -0.32, rotZ: 0.45, focusClutter: 1.0, hubAlpha: 1.0 },
     { t: 0.50, x: -2.6, y:  0.00, z: 0.2, scale: 0.86, explode: 0.52, rotX: 0.32, rotY: 0.34,  rotZ: 1.05, focusClutter: 0.2, hubAlpha: 1.0 },
     { t: 0.75, x: 0.0,  y:  0.10, z: 1.1, scale: 1.48, explode: 1.20, rotX: 0.14, rotY: 0.00,  rotZ: 1.65, focusClutter: 0.0, hubAlpha: 0.0 },

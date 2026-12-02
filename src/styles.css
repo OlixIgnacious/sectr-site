@@ -626,9 +626,17 @@ a {
 }
 
 .hero-header-block {
+  position: relative;
   text-align: center;
   max-inline-size: 42rem;
   margin-inline: auto;
+  padding: 0.45rem 1.75rem 1.25rem;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(0, 0, 0, 0.56) 66%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 .eyebrow-row {
@@ -669,10 +677,15 @@ a {
 }
 
 .hero-sub {
-  margin: 0.45rem auto 0;
+  margin: 0.5rem auto 0;
   max-inline-size: 33rem;
-  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
-  color: var(--paper-72);
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.48;
+  color: rgba(245, 245, 247, 0.94);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.96),
+    0 0 28px rgba(0, 0, 0, 0.85);
 }
 
 .hero-bottom-actions {
@@ -691,9 +704,11 @@ a {
 }
 
 .cta-meta {
-  font-size: 0.82rem;
-  color: var(--paper-48);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.78);
   text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
 .btn {
