@@ -10,5 +10,5 @@ export const siteConfig = {
   appStoreUrl: '',
   homebrewCmd: 'brew install --cask OlixIgnacious/tap/sectr',
   supportEmail: 'ashwini.sharma0807@gmail.com',
-  lastmod: '2026-12-02'
+  lastmod: '2026-12-04'
 };
