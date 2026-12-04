@@ -4,7 +4,7 @@
 
 ## Summary & Technical Specifications
 - **Product:** Sectr
-- **Version:** 1.0.0 (released 2026-12-02)
+- **Version:** 1.0.0 (released 2026-12-04)
 - **Supported Hardware:** Apple Silicon Macs (M1, M2, M3, M4 series)
 - **Operating System:** macOS 15.0 (Sequoia) or later
 - **Pricing:** Free for personal use
@@ -43,6 +43,7 @@ No. Sectr performs no outbound telemetry or cloud uploads. Scan snapshots are st
 ## Official Links
 - Home: https://sectr.one/
 - Blog: https://sectr.one/blog/
+- Guide — Hidden Mac Clutter, Caches & AI Models: https://sectr.one/blog/safe-way-to-clear-mac-caches-and-ai-models/
 - Guide — Startup Disk Full & Finder Accuracy: https://sectr.one/blog/why-your-mac-says-storage-is-full/
 - Support & FAQ: https://sectr.one/support/
 - Privacy Policy: https://sectr.one/privacy/

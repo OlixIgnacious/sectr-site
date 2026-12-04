@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Where 80 GB of Hidden Mac Clutter Lives (Caches, Xcode &amp; Local AI Models) | Sectr</title>
+  <meta name="description" content="Find where temporary app caches, Xcode build folders, package stores, and forgotten local AI models hide on Apple Silicon Macs—and learn what is safe to move to Trash.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="%SITE_URL%/llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Sectr">
+  <meta property="og:title" content="Where 80 GB of Hidden Mac Clutter Lives (Caches, Xcode &amp; Local AI Models)">
+  <meta property="og:description" content="A safety-first guide to clearing Mac caches, old installers, Xcode DerivedData, and unused local AI model weights without breaking macOS.">
+  <meta property="og:url" content="%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/">
+  <meta property="og:image" content="%SITE_URL%/assets/og-card.png">
+  <meta property="og:image:secure_url" content="%SITE_URL%/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sectr — See what's filling up your Mac">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:modified_time" content="%LASTMOD%">
+  <meta property="article:author" content="Ashwini Sharma">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Where 80 GB of Hidden Mac Clutter Lives | Sectr">
+  <meta name="twitter:description" content="Where Mac caches, dev builds, and local AI weights pile up—and how to clear them safely.">
+  <meta name="twitter:image" content="%SITE_URL%/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Sectr — See what's filling up your Mac">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../assets/sectr-logo.png">
+  <link rel="apple-touch-icon" href="../../assets/sectr-logo.png">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/#post",
+        "url": "%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/",
+        "headline": "Where 80 GB of Hidden Mac Clutter Lives (Caches, Xcode & Local AI Models)",
+        "description": "Find where temporary app caches, Xcode build artifacts, package manager caches, and forgotten offline AI weights hide on macOS—and how to move them to Trash safely.",
+        "datePublished": "2026-12-04",
+        "dateModified": "%LASTMOD%",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "name": "Ashwini Sharma"
+        },
+        "publisher": { "@id": "%SITE_URL%/#organization" },
+        "image": [
+          "%SITE_URL%/assets/og-card.png",
+          "%SITE_URL%/assets/screenshots/dev-bloat.png",
+          "%SITE_URL%/assets/screenshots/menubar-popover.png"
+        ],
+        "mainEntityOfPage": { "@id": "%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/#webpage" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/#webpage",
+        "url": "%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/",
+        "name": "Where 80 GB of Hidden Mac Clutter Lives | Sectr Blog",
+        "isPartOf": { "@id": "%SITE_URL%/#website" },
+        "inLanguage": "en-US",
+        "dateModified": "%LASTMOD%"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Sectr", "item": "%SITE_URL%/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "%SITE_URL%/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Hidden Mac Clutter Guide", "item": "%SITE_URL%/blog/safe-way-to-clear-mac-caches-and-ai-models/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../../">
+        <img src="../../assets/sectr-logo.png" alt="" width="30" height="30" fetchpriority="high">
+        <span>Sectr</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../">Overview</a></li>
+          <li><a href="../../#features">Views</a></li>
+          <li><a href="../" aria-current="page">Blog</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+          <li><a href="../../changelog/">What's New</a></li>
+          <li><a class="nav-cta" href="../../#download">Get Sectr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="subpage-hero-inner">
+        <nav class="crumb-nav" aria-label="Breadcrumb">
+          <a href="../../">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Hidden Mac Clutter Guide</span>
+        </nav>
+        <h1>Where 80 GB of Hidden Mac Clutter Lives (Caches, Xcode &amp; Local AI Models)</h1>
+        <p class="subpage-lead">
+          Your Photos and Downloads might look tidy—yet System Data keeps creeping up. Here is a practical breakdown of what is genuinely safe to clear and what macOS needs left alone.
+        </p>
+        <div class="subpage-meta">
+          <span class="meta-pill">By Ashwini Sharma</span>
+          <span class="meta-pill">December 4, 2026</span>
+          <span class="meta-pill">6 min read</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="subpage-body-inner prose-stack">
+        <div class="summary-grid">
+          <div class="summary-tile">
+            <strong>Low-Risk Caches</strong>
+            <p>Browser caches, old <code>.dmg</code> installers, and build folders regenerate cleanly.</p>
+          </div>
+          <div class="summary-tile">
+            <strong>Silent AI Weights</strong>
+            <p>A couple of forgotten local models easily consume 20–60 GB on SSD.</p>
+          </div>
+          <div class="summary-tile">
+            <strong>Review Before Empty</strong>
+            <p>Group items by safety tier and stage to Trash first so nothing breaks.</p>
+          </div>
+        </div>
+
+        <article class="prose-card article-prose" data-scroll-zoom>
+          <h2>1. Everyday Leftovers That Never Self-Clean</h2>
+          <p>
+            Most Macs accumulate tens of gigabytes of forgotten single-use files outside your Documents folder. Even after you drag an app into Applications, the original disk image often sits untouched inside <code>~/Downloads</code> alongside multi-gigabyte PDFs, screen recordings, and zip archives.
+          </p>
+          <ul>
+            <li><strong>App Installers (<code>.dmg</code> &amp; <code>.pkg</code>):</strong> Needed only during installation—once the app lives in <code>/Applications</code>, the installer file is dead weight.</li>
+            <li><strong>Browser Media &amp; Web Caches:</strong> Safari, Chrome, and Arc cache gigabytes of decoded assets and offline site bundles inside <code>~/Library/Caches</code>.</li>
+            <li><strong>Messages &amp; Mail Attachments:</strong> Shared videos and document attachments stick around locally long after a chat thread ends.</li>
+          </ul>
+
+          <h2>2. Developer Caches &amp; Dormant Project Dependencies</h2>
+          <p>
+            If you write code, compile apps, or even run open-source utilities locally, build tools store massive temporary trees that never delete themselves when a project finishes:
+          </p>
+          <ul>
+            <li><strong>Xcode <code>DerivedData</code> &amp; Old Simulators:</strong> Intermediate build outputs and older iOS simulator runtimes regularly grow past 30–50 GB inside <code>~/Library/Developer/Xcode/</code>.</li>
+            <li><strong>Package Manager Stores:</strong> Caches for <code>npm</code>, <code>pnpm</code>, <code>pip</code>, Cargo, Gradle, and CocoaPods stay cached indefinitely so future installs run faster—completely safe to reclaim if you want space back.</li>
+            <li><strong>Paused Project Folders:</strong> Forgotten <code>node_modules</code>, <code>.venv</code>, and Rust <code>target</code> directories in archived repos often outweigh the actual source code by 50x.</li>
+          </ul>
+
+          <figure class="article-figure">
+            <img
+              src="../../assets/screenshots/dev-bloat.png"
+              alt="Sectr Clutter Cleaner showing safe caches, build leftovers, and large downloads sorted by safety tier"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption>Sectr groups caches, project folders, and downloaded AI weights by safety tier so you can review sizes before moving anything to Trash.</figcaption>
+          </figure>
+
+          <h2>3. Offline AI Models Quietly Eating SSD Space</h2>
+          <p>
+            Running local LLMs and image generators on Apple Silicon M-series Macs is fast and private—which means it is surprisingly easy to pull three or four 8 GB–30 GB model checkpoints just to compare quality and then forget they exist.
+          </p>
+          <p>
+            Look inside directories like <code>~/.ollama/models</code>, <code>~/.cache/huggingface</code>, LM Studio model folders, or DiffusionBee libraries. Removing models you no longer run routinely frees 20–80 GB in a single pass—and you can always re-download a model later if needed.
+          </p>
+
+          <h2>4. Folders You Should Leave Alone</h2>
+          <p>
+            Not every big folder belongs in Trash. Aggressive "one-click boost" cleaners often cause crashes or data loss when they erase state without context. Keep hands off:
+          </p>
+          <ul>
+            <li><strong><code>/System</code> &amp; Signed macOS Volumes:</strong> Protected by Apple&rsquo;s System Integrity Protection anyway.</li>
+            <li><strong>Active Photo Libraries (<code>.photoslibrary</code>):</strong> Always manage Photos inside Apple Photos rather than deleting internal database subdirectories.</li>
+            <li><strong>Running App Containers &amp; Login Keychains:</strong> Deleting active app preferences resets settings and signed-in sessions.</li>
+          </ul>
+
+          <figure class="article-figure">
+            <img
+              src="../../assets/screenshots/menubar-popover.png"
+              alt="Sectr macOS menu bar popover displaying free storage space and quick scan status"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption>Keep tabs on free space directly from your macOS menu bar before disk warnings appear during builds or exports.</figcaption>
+          </figure>
+
+          <div class="article-callout">
+            <strong>Why Sectr separates safety tiers:</strong> Instead of hiding behind vague &ldquo;Junk Files&rdquo; checkboxes, Sectr shows the exact path, byte count, and safety category, stages selections into one review queue, and moves confirmed items to macOS Trash first.
+          </div>
+        </article>
+
+        <article class="prose-card article-cta-card" data-reveal>
+          <h2>Find your hidden gigabytes in ~30 seconds</h2>
+          <p>
+            Sectr runs 100% offline on Apple Silicon Macs (M1–M4, macOS 15+), keeps cloud-only iCloud files untouched, and moves items to Trash only when you confirm.
+          </p>
+          <div class="cta-row" style="justify-content: flex-start; margin-top: 1.15rem;">
+            <a class="btn btn-primary" href="../../#download">Get Sectr Free for Mac</a>
+            <a class="btn btn-light-secondary" href="../">All Blog Guides</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sectr for Mac · © 2026 Ashwini Sharma (Olix Studios)</span>
+      <ul class="footer-links">
+        <li><a href="../../">Overview</a></li>
+        <li><a href="../" aria-current="page">Blog</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="../../privacy/">Privacy</a></li>
+        <li><a href="../../changelog/">What's New</a></li>
+        <li><a href="../../terms/">Terms</a></li>
+        <li><a href="https://github.com/OlixIgnacious/sectr" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>

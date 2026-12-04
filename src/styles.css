@@ -1593,6 +1593,11 @@ a {
   align-items: center;
 }
 
+.blog-list-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .blog-card-thumb {
   display: block;
   border-radius: var(--radius-md);

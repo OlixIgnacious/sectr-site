@@ -40,6 +40,7 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/blog/index.html
+          test -f dist/blog/safe-way-to-clear-mac-caches-and-ai-models/index.html
           test -f dist/blog/why-your-mac-says-storage-is-full/index.html
           test -f dist/privacy/index.html
           test -f dist/support/index.html
