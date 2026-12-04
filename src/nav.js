@@ -45,6 +45,90 @@ export function initNavbar() {
     navObserver.observe(header);
     navObserver.observe(siteMenu);
     updateNavbarLayout();
+
+    // Close mobile popover when clicking in-page links and sync active nav highlight on homepage
+    const overviewLink = siteMenu.querySelector('a[href="./"], a[href="/"]');
+    const viewsLink = siteMenu.querySelector('a[href="#features"]');
+    const downloadLink = siteMenu.querySelector('a[href="#download"]');
+    const featuresEl = document.getElementById('features');
+    const downloadEl = document.getElementById('download');
+
+    siteMenu.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', () => {
+        if (!header.classList.contains('is-wide') && siteMenu.matches(':popover-open')) {
+          try {
+            siteMenu.hidePopover();
+          } catch {
+            // Ignore
+          }
+        }
+      });
+    });
+
+    if (overviewLink && viewsLink && featuresEl) {
+      let lockedSection = null;
+      let lockTimer = 0;
+
+      const setHomeNavSection = (section) => {
+        overviewLink.removeAttribute('aria-current');
+        viewsLink.removeAttribute('aria-current');
+        downloadLink?.removeAttribute('aria-current');
+
+        if (section === 'views') {
+          viewsLink.setAttribute('aria-current', 'location');
+        } else if (section === 'download' && downloadLink) {
+          downloadLink.setAttribute('aria-current', 'location');
+        } else {
+          overviewLink.setAttribute('aria-current', 'page');
+        }
+      };
+
+      const computeSectionFromScroll = () => {
+        const triggerY = (header.offsetHeight || 64) + window.innerHeight * 0.35;
+        if (downloadEl && downloadEl.getBoundingClientRect().top <= triggerY) {
+          return 'download';
+        }
+        if (featuresEl.getBoundingClientRect().top <= triggerY) {
+          return 'views';
+        }
+        return 'overview';
+      };
+
+      const syncHomeNav = () => {
+        if (lockedSection) return;
+        setHomeNavSection(computeSectionFromScroll());
+      };
+
+      const lockSection = (section) => {
+        lockedSection = section;
+        setHomeNavSection(section);
+        clearTimeout(lockTimer);
+        lockTimer = window.setTimeout(() => {
+          lockedSection = null;
+          syncHomeNav();
+        }, 900);
+      };
+
+      viewsLink.addEventListener('click', () => lockSection('views'));
+      downloadLink?.addEventListener('click', () => lockSection('download'));
+      overviewLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.location.hash) history.replaceState(null, '', './');
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+        lockSection('overview');
+      });
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#features') lockSection('views');
+        else if (window.location.hash === '#download') lockSection('download');
+        else syncHomeNav();
+      });
+
+      window.addEventListener('scroll', syncHomeNav, { passive: true });
+      if (window.location.hash === '#features') setHomeNavSection('views');
+      else if (window.location.hash === '#download') setHomeNavSection('download');
+      else syncHomeNav();
+    }
   }
 }
 
