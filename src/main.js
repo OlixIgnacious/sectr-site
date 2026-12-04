@@ -109,10 +109,11 @@ if (macWindow && !prefersReducedMotion) {
   function stepTilt() {
     currentRX += (targetRX - currentRX) * 0.14;
     currentRY += (targetRY - currentRY) * 0.14;
-    macWindow.style.transform = `rotateY(${currentRY.toFixed(2)}deg) rotateX(${currentRX.toFixed(2)}deg)`;
     if (Math.abs(targetRX - currentRX) > 0.02 || Math.abs(targetRY - currentRY) > 0.02) {
+      macWindow.style.transform = `rotateY(${currentRY.toFixed(2)}deg) rotateX(${currentRX.toFixed(2)}deg)`;
       tiltRaf = requestAnimationFrame(stepTilt);
     } else {
+      macWindow.style.transform = targetRX === 0 && targetRY === 0 ? '' : `rotateY(${targetRY.toFixed(2)}deg) rotateX(${targetRX.toFixed(2)}deg)`;
       tiltRaf = 0;
     }
   }
